@@ -1,0 +1,55 @@
+<view class="container">
+  <!-- 匿名 ID -->
+  <view class="anon-card">
+    <text class="label">你的匿名 ID</text>
+    <text class="id">{{anonymousId}}</text>
+    <text class="tip">请保存好，用于查看你的秘密</text>
+  </view>
+
+  <!-- 内容输入 -->
+  <view class="form-item">
+    <textarea 
+      v-model="content" 
+      placeholder="写下你的秘密...（最多 500 字）" 
+      maxlength="500"
+      class="textarea"
+      bindinput="onInput"
+    />
+    <text class="count">{{contentLength}}/500</text>
+  </view>
+
+  <!-- 公开时间 -->
+  <view class="form-item">
+    <text class="label">公开时间</text>
+    <picker mode="selector" range="{{publishTypes}}" bindchange="onPublishTypeChange">
+      <view class="picker">{{publishTypes[publishTypeIndex]}}</view>
+    </picker>
+    
+    <view wx:if="{{publishTypeIndex === 1}}" class="datetime">
+      <picker mode="multiSelector" range="{{dateArray}}" bindchange="onDateChange">
+        <view class="picker">{{selectedDate || '选择日期时间'}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 展示时长 -->
+  <view class="form-item">
+    <text class="label">展示时长</text>
+    <picker mode="selector" range="{{durationTypes}}" bindchange="onDurationChange">
+      <view class="picker">{{durationTypes[durationIndex]}}</view>
+    </picker>
+  </view>
+
+  <!-- 发布按钮 -->
+  <button class="submit-btn" bindtap="submitSecret" disabled="{{submitting}}">
+    {{submitting ? '发布中...' : '发布秘密'}}
+  </button>
+
+  <!-- 提示 -->
+  <view class="tips">
+    <text class="tip-title">⚠️ 发布须知</text>
+    <text class="tip-text">• 发布后不可修改、不可删除</text>
+    <text class="tip-text">• 到达时间自动公开</text>
+    <text class="tip-text">• 到期永久删除</text>
+  </view>
+</view>

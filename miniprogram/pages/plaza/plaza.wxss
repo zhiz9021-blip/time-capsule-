@@ -1,0 +1,77 @@
+.container {
+  padding: 20rpx;
+}
+
+.secret-card {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.08);
+}
+
+.content {
+  font-size: 30rpx;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.meta text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.actions {
+  display: flex;
+  gap: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  margin-bottom: 20rpx;
+}
+
+.action-item {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.btn-group {
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn {
+  flex: 1;
+  background: #f5f5f5;
+  color: #666;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+}
+
+.btn.primary {
+  background: #667eea;
+  color: white;
+}
+
+.empty {
+  text-align: center;
+  padding: 100rpx 0;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #999;
+}
+
+.loading {
+  text-align: center;
+  padding: 30rpx;
+  color: #999;
+}

@@ -1,0 +1,31 @@
+<view class="container">
+  <!-- 秘密列表 -->
+  <view wx:for="{{secrets}}" wx:key="secret_id" class="secret-card">
+    <view class="content">{{item.content}}</view>
+    
+    <view class="meta">
+      <text class="time">发布于：{{formatTime(item.created_at)}}</text>
+      <text class="duration">已公开：{{formatSeconds(item.public_seconds)}}</text>
+      <text class="remaining">剩余：{{formatSeconds(item.remaining_seconds)}}</text>
+    </view>
+    
+    <view class="actions">
+      <text class="action-item">👁 {{item.view_count}}</text>
+      <text class="action-item">💬 {{item.comment_count}}</text>
+      <text class="action-item" bindtap="onShare" data-id="{{item.secret_id}}">🔄 {{item.share_count}}</text>
+    </view>
+    
+    <view class="btn-group">
+      <button class="btn" bindtap="viewDetail" data-id="{{item.secret_id}}">查看详情</button>
+      <button class="btn primary" bindtap="onShareTap" data-id="{{item.secret_id}}">转发</button>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{secrets.length === 0}}" class="empty">
+    <text class="empty-text">暂无秘密</text>
+  </view>
+
+  <!-- 加载提示 -->
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+</view>

@@ -1,0 +1,55 @@
+<view class="container">
+  <!-- 秘密内容 -->
+  <view class="secret-card">
+    <view class="content">{{secret.content}}</view>
+    
+    <view class="meta">
+      <text>发布于：{{formatTime(secret.created_at)}}</text>
+      <text>已存储：{{formatSeconds(publicSeconds)}}</text>
+      <text wx:if="{{remainingSeconds > 0}}">剩余：{{formatSeconds(remainingSeconds)}}</text>
+    </view>
+    
+    <view class="stats">
+      <text>👁 {{secret.view_count}}</text>
+      <text>💬 {{secret.comment_count}}</text>
+      <text>🔄 {{secret.share_count}}</text>
+    </view>
+  </view>
+
+  <!-- 评论区 -->
+  <view class="comments-section">
+    <text class="section-title">评论（{{comments.length}}）</text>
+    
+    <!-- 评论列表 -->
+    <view wx:for="{{comments}}" wx:key="comment_id" class="comment-item">
+      <view class="comment-content">{{item.content}}</view>
+      <view class="comment-meta">
+        <text>{{item.anonymous_id.substr(0, 10)}}...</text>
+        <text>{{formatTime(item.created_at)}}</text>
+      </view>
+    </view>
+    
+    <view wx:if="{{comments.length === 0}}" class="empty-comments">
+      <text>暂无评论</text>
+    </view>
+    
+    <!-- 发表评论 -->
+    <view class="comment-input-box">
+      <textarea 
+        v-model="commentContent" 
+        placeholder="写下你的评论...（最多 300 字）" 
+        maxlength="300"
+        class="comment-input"
+      />
+      <button class="send-btn" bindtap="sendComment" disabled="{{sending}}">
+        {{sending ? '发送中...' : '发送'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 分享按钮 -->
+  <view class="share-btns">
+    <button class="share-btn" bindtap="onShareTap">转发给好友</button>
+    <button class="share-btn primary" bindtap="shareTimeline">分享到朋友圈</button>
+  </view>
+</view>
